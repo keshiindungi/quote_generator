@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> Quotes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card" role="region" aria-label="🥰Quotes❤">
+    <div class="header">
+      <span class="badge" aria-hidden="true">🥰Quotes❤ </span>
+      <span class="hint">Press N for a new quote</span>
+    </div>
+
+    <blockquote class="quote" id="quote" aria-live="polite"></blockquote>
+    <div class="author" id="author"></div>
+
+    <div class="row">
+      <div class="left">
+        <button id="newQuote" class="primary">New Quote</button>
+        <button id="copy" class="ghost">Copy</button>
+      </div>
+      <div class="right">
+        <button id="tweet" class="icon-btn" aria-label="Share on X/Twitter" title="Share on X/Twitter">
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const QUOTES = [
+      { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+      { text: "Whether you think you can or think you can't, you're right.", author: "Henry Ford" },
+      { text: "Simplicity is the soul of efficiency.", author: "Austin Freeman" },
+      { text: "First, solve the problem. Then, write the code.", author: "John Johnson" },
+      { text: "If I have seen further it is by standing on the shoulders of Giants.", author: "Isaac Newton" },
+      { text: "It always seems impossible until it's done.", author: "Nelson Mandela" },
+      { text: "Code is like humor. When you have to explain it, it’s bad.", author: "Cory House" },
+      { text: "Stay hungry, stay foolish.", author: "Steve Jobs" },
+      { text: "Make it work, make it right, make it fast.", author: "Kent Beck" },
+      { text: "Do the hard things first.", author: "Paul Graham" },
+      { text: "The best time to plant a tree was 20 years ago. The second best time is now.", author: "Chinese Proverb" },
+    ];
+
+    const quoteEl = document.getElementById('quote');
+    const authorEl = document.getElementById('author');
+    const newBtn = document.getElementById('newQuote');
+    const copyBtn = document.getElementById('copy');
+    const tweetBtn = document.getElementById('tweet');
+
+    let lastIndex = -1;
+
+    function randomIndex() {
+      if (QUOTES.length === 1) return 0;
+      let i;
+      do { i = Math.floor(Math.random() * QUOTES.length); } while (i === lastIndex);
+      return i;
+    }
+
+    function renderRandomQuote() {
+      const i = randomIndex();
+      lastIndex = i;
+      const { text, author } = QUOTES[i];
+      quoteEl.textContent = `“${text}”`;
+      authorEl.textContent = `— ${author}`;
+    }
+
+    function copyToClipboard() {
+      const payload = `${quoteEl.textContent} ${authorEl.textContent}`;
+      navigator.clipboard.writeText(payload).then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => (copyBtn.textContent = 'Copy'), 900);
+      }).catch(() => {
+        alert('Copy failed.');
+      });
+    }
+
+    function shareOnTwitter() {
+      const text = `${quoteEl.textContent} ${authorEl.textContent}`;
+      const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    newBtn.addEventListener('click', renderRandomQuote);
+    copyBtn.addEventListener('click', copyToClipboard);
+    tweetBtn.addEventListener('click', shareOnTwitter);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'n') renderRandomQuote();
+    });
+
+    renderRandomQuote();
+  </script>
+</body>
+</html>
